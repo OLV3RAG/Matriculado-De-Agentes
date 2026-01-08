@@ -1,0 +1,419 @@
+﻿@page
+@model IndexModel   
+
+@using X.PagedList.Mvc.Core;
+@using X.PagedList.Mvc.Core.Fluent;
+@using X.PagedList;
+@{
+    ViewData["Title"] = "Home page";
+}
+<div class=".container" style="background-color: aliceblue;">
+    <h1>LISTADO DE CLAVES DE INCLUSION</h1>
+</div>
+<br></br>
+<br></br>
+<div class="row g-3 align-items-center">
+    <form method="post">
+        <div class="row">
+
+            <div class="col-md-4">
+                <p class="text-md-end">Clave Inclusion: </p>
+            </div>
+
+            <div class="col-md-4">
+                <input type="number" name="agenteId" id="inputID" class="form-control" required>
+            </div>
+
+            <div class="col-md-2 col-md-offset-2">
+                <div class="btn-group" role="group">
+
+                    <button id="btnRegistrar" type="submit" class="btn btn-primary mb-3" asp-page-handler="NewAgente">
+                        Nuevo
+                    </button>
+                    <button type="submit" class="btn btn-default mb-3" asp-page-handler="Consultar">
+                        Buscar
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+    </form>
+            
+          
+            
+        </div>
+
+    </div>
+
+
+    <div class="col-md-8 offset-2 card border-primary mt-4 ">
+        <div class="card-header bg-primary mb-1 text-white">
+            Listado de Claves de Inclusion
+        </div>
+        <p class="card-text">
+            <table class="table table-striped">
+                <tr>
+                    <th>Agente</th>
+                    <th>Nombre</th>
+                    <th>Cédula</th>
+                    <th>Estatus</th>
+                    <th>Tipo</th>
+                    <th>Acción</th>
+                </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.PagedAgentesList)
+                    {
+                        <tr>
+                            <td>@item.Agentes</td>
+
+                            <td>@item.Nombres</td>
+
+                            <td>@item.Cedulas</td>
+
+                            <td>@item.Estaatus</td>
+
+                            <td>@item.Tipo</td>
+                            <td>
+                              <div class="btn-group" role="group">
+                                
+                                <form method="post" class="d-inline">
+                                    <input type="hidden" name="agenteName" value="@item.Nombres" />
+                                    <input type="hidden" name="agenteId" value="@item.Agentes" />
+                                    <button type="submit" class="btn btn-primary mb-3" asp-page-handler="Consultar">Editar</button>
+                                    <button type="submit" class="btn btn-danger mb-3" asp-page-handler="Eliminar">Eliminar</button>
+                                </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            
+        </p>
+        <div class="text-center my-3">
+            @Html.PagedListPager(
+            Model.PagedAgentesList,
+                        pagina => Url.Page("./Index", new { pagina = pagina }),
+                        new PagedListRenderOptions()
+                        {
+                            DisplayLinkToFirstPage = PagedListDisplayMode.Always,
+                            DisplayLinkToLastPage = PagedListDisplayMode.Always,
+                            DisplayLinkToPreviousPage = PagedListDisplayMode.Always,
+                            DisplayLinkToNextPage = PagedListDisplayMode.Always,
+                            MaximumPageNumbersToDisplay = 5,
+                            LiElementClasses = new[] { "page-item" },
+                            PageClasses = new[] { "page-link" }
+                        })
+        </div>
+    </div>
+
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content mb-3" style="width: 125%;">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-8" id="staticBackdropLabel">Modal Alta/Editar</h1>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <select class="form-select form-select-sm" style="width: auto;" aria-label="form-select-sm">
+                            <option selected>Seleccionar</option>
+                            <option value="1">Uno</option>
+                            <option value="2">Dos</option>
+                            <option value="3">Tres</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="d-flex align-items-center gap-2">
+                            <label class="mb-1 mt-3">Clave agente:</label>
+                            <input type="text" class="form-control form-control-sm" style="width: 70px;">
+                            <input type="text" class="form-control form-control-sm" style="width: 300px;">
+                            <button class="btn btn-outline-secondary btn-sm" data-bs-toggle="modal" data-bs-target="#staticSearch"> Buscar..</button>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <table class="table table-striped">
+                            <thead class="table-primary">
+                                <tr>
+                                    <th>Country</th>
+                                    <th>Companies</th>
+                                    <th class="text-end">Acción</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>USA</td>
+                                    <td>Apple Inc , Microsoft</td>
+                                    <td class="text-end">
+                                        <button class="btn btn-outline-danger btn-sm">Eliminar</button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Sweden</td>
+                                    <td>IKEA Furnitures , Spotify</td>
+                                    <td class="text-end">
+                                        <button class="btn btn-outline-danger btn-sm">Eliminar</button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>Finland</td>
+                                    <td>Nokia Communications</td>
+                                    <td class="text-end">
+                                        <button class="btn btn-outline-danger btn-sm">Eliminar</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-md-2"> </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="staticSearch" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticSearchLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content" style="width: 115%;">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="staticSearchLabel">Modal | Agentes</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <!-- BUSCADOR -->
+                    <div class="row mb-3">
+                        <div class="col d-flex align-items-center gap-2">
+                            <label class="fw-semibold">Agente:</label>
+                            <input type="text" class="form-control form-control-sm" style="width: 200px;">
+                            <button class="btn btn-outline-primary btn-sm">Buscar agente</button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <table class="table table-hover">
+
+                            <thead class="table-primary text-center">
+                                <tr>
+                                    <th></th>
+                                    <th>Agente</th>
+                                    <th>Nombre</th>
+                                    <th>Cédula</th>
+                                    <th>Estatus</th>
+                                    <th>Tipo</th>
+                                </tr>
+                            </thead>
+
+                            <tbody class="text-center">
+
+                                <tr>
+                                    <td><input type="checkbox" checked></td>
+                                    <td>64091</td>
+                                    <td>Miguel ...</td>
+                                    <td>1234</td>
+                                    <td>Vigente</td>
+                                    <td>Normal</td>
+                                </tr>
+
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>64092</td>
+                                    <td>Miguel ...</td>
+                                    <td>12342</td>
+                                    <td>Vigente</td>
+                                    <td>Normal</td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                    <div class="row">
+                        <div class="col text-end">
+                            <button class="btn btn-primary btn-sm">Agregar</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL PARA REGISTRAR AGENTES -->
+    <div class="modal fade" id="modalNuevo" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalNuevoLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalNuevoLabel">Nuevo Registro de Clave de Inclusión</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <form method="post" asp-page-handler="Guardar">
+                    <div class="modal-body">
+
+                        <div class="mb-2">
+                            <label class="form-label">Agente:</label>
+                            <input type="text" name="Agentes" class="form-control" required />
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">Nombre:</label>
+                            <input type="text" name="Nombres" class="form-control" required />
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">Cédula:</label>
+                            <input type="number" name="Cedulas" class="form-control" required />
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">Estatus:</label>
+                            <select asp-for="EstatusSeleccionado" asp-items="Model.EstatusAgentes" class="form-control"></select>
+
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">Tipo:</label>
+                            <input type="text" name="Tipos" class="form-control" required />
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PARA EDITAR AGENTES -->
+    <div class="modal fade" id="modalEditar" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalEditarLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalEditarLabel">Clave de Inclusion</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form method="post" asp-page-handler="Consultar">
+                    <div class="modal-body">
+
+                        <div class="mb-2">
+                            <label class="form-label">Agente:</label>
+                            <input asp-for="AgenteEdicion.Agentes" class="form-control" readonly id="modal-id" />
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">Nombre:</label>
+                            <input asp-for="AgenteEdicion.Nombres" class="form-control" required id="modal-nombre" />
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">Cédula:</label>
+                            <input asp-for="AgenteEdicion.Cedulas" class="form-control" required id="modal-cedula" />
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">Estatus:</label>
+                            <select asp-for="EstatusSeleccionado" asp-items="Model.EstatusAgentes" id="modal-estatus" class="form-control"></select>
+                        </div>
+
+                        <div class="mb-2">
+                            <label class="form-label">Tipo:</label>
+                            <input asp-for="AgenteEdicion.Tipo" class="form-control" required id="modal-tipo" />
+                        </div>
+
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-primary">Actualizar Datos</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+@* MODAL BUSCADOR DE AGENTES *@
+<div class="modal fade" id="modalConsulta" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="modalConsultaLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalConsultaLabel">Clave de Inclusion</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <form method="post" asp-page-handler="Update">
+                <div class="modal-body">
+
+                    <div class="mb-2">
+                        <label class="form-label">Agente:</label>
+                        <input asp-for="AgenteEdicion.Agentes" class="form-control" name="Agentes" readonly id="modal-id" />
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label">Nombre:</label>
+                        <input asp-for="AgenteEdicion.Nombres" name="Nombres" class="form-control" required id="modal-nombre" />
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label">Cédula:</label>
+                        <input asp-for="AgenteEdicion.Cedulas" class="form-control" name="Cedulas" required id="modal-cedula" />
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label">Estatus:</label>
+                        <select asp-for="EstatusSeleccionado" asp-items="Model.EstatusAgentes" id="modal-estatus" name="Estaatus"class="form-control"></select>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label">Tipo:</label>
+                        <input asp-for="AgenteEdicion.Tipo" class="form-control" name="Tipos" required id="modal-tipo" />
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary">Actualizar Datos</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+
+
+
+    <script>
+        
+        const showModal = "@Model.showModal";
+     
+            console.log("Show Modal Value: ", @Model.showModal.ToString().ToLower());
+                        
+    </script>
+
